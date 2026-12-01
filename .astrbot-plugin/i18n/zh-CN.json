@@ -1,0 +1,17 @@
+{
+  "metadata": {
+    "display_name": "指令权限面板"
+  },
+  "views": {
+    "permissions": {
+      "title": "权限面板",
+      "description": "查看已加载插件与全部指令，逐条或按插件批量设置指令权限。"
+    }
+  },
+  "pages": {
+    "permissions": {
+      "title": "权限面板",
+      "description": "查看已加载插件与全部指令，逐条或按插件批量设置指令权限。"
+    }
+  }
+}

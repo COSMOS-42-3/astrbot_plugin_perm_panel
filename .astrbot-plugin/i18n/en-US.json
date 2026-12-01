@@ -1,0 +1,17 @@
+{
+  "metadata": {
+    "display_name": "Command Permission Panel"
+  },
+  "views": {
+    "permissions": {
+      "title": "Permissions",
+      "description": "View loaded plugins and registered commands, and configure command permissions individually or per plugin."
+    }
+  },
+  "pages": {
+    "permissions": {
+      "title": "Permissions",
+      "description": "View loaded plugins and registered commands, and configure command permissions individually or per plugin."
+    }
+  }
+}

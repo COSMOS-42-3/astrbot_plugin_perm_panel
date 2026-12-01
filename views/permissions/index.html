@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>指令权限面板</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span> AstrBot</div>
+        <h1>指令权限面板</h1>
+        <p class="sub">逐条或按插件管理指令权限；“群内仅Bot管理员”不是 QQ 群管理员，“隔离会话成员可用”对应 shared_group_admin，两项在私聊中均开放。</p>
+      </div>
+      <div class="stats" id="stats"></div>
+    </header>
+
+    <section class="toolbar">
+      <input id="search" class="search" type="search" placeholder="搜索指令、别名、插件或说明…" autocomplete="off" />
+      <select id="plugin-filter" class="select"><option value="">全部插件</option></select>
+      <select id="perm-filter" class="select">
+        <option value="">全部权限</option>
+        <option value="admin">仅管理员 (admin)</option>
+        <option value="everyone">所有人 (member)</option>
+        <option value="group_admin">群内仅Bot管理员 (group_admin)</option>
+        <option value="shared_group_admin">隔离会话成员可用 (shared_group_admin)</option>
+      </select>
+      <button id="refresh" class="btn" type="button">刷新</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>插件</h2>
+        <span id="plugin-count" class="muted"></span>
+      </div>
+      <div id="plugin-cards" class="cards"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>指令</h2>
+        <span id="command-count" class="muted"></span>
+      </div>
+      <pre id="batch-feedback" class="feedback" role="status" aria-live="polite" hidden></pre>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="col-cmd">指令</th>
+              <th>说明</th>
+              <th class="col-plugin">插件</th>
+              <th class="col-perm">权限</th>
+            </tr>
+          </thead>
+          <tbody id="command-rows"></tbody>
+        </table>
+      </div>
+      <div id="empty" class="empty" hidden>没有匹配的指令</div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="confirm-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
+    <div class="modal-card">
+      <h3 id="confirm-title">确认批量修改</h3>
+      <p id="confirm-message" class="modal-msg"></p>
+      <div class="modal-actions">
+        <button id="confirm-cancel" class="btn ghost" type="button">取消</button>
+        <button id="confirm-ok" class="btn" type="button">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/api/plugin/page/bridge-sdk.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

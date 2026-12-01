@@ -1,0 +1,18 @@
+name: astrbot_plugin_perm_panel
+display_name: 指令权限面板
+short_desc: 在 AstrBot 面板中可视化查看全部插件与指令，一键切换或按插件批量设置指令权限
+desc: |
+  在 AstrBot WebUI 中提供独立的“权限面板”视图：
+  - 总览所有已加载插件（名称、版本、启用状态、指令数、仅管理员数）与全部已注册指令（含指令组与子指令）
+  - 支持按关键词、插件与权限级别快速筛选
+  - 完整支持 AstrBot 核心四档权限独立切换：所有人（member）、群内仅Bot管理员（group_admin）、隔离会话成员可用（shared_group_admin）、仅管理员（admin）
+  - 支持按插件批量设置“全部所有人 / 全部仅管理员”，并展示逐条失败明细与状态同步
+  - 直接复用 AstrBot 核心指令权限接口，修改实时生效并持久化，无需重启
+version: 1.0.0
+author: COSMOS-42-3
+repo: https://github.com/COSMOS-42-3/astrbot_plugin_perm_panel
+astrbot_version: ">=4.5.7,<5"
+tags:
+  - utility
+  - admin
+  - management
